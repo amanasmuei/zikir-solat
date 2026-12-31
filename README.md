@@ -63,6 +63,8 @@
 
 ## Status
 
+Senarai perubahan setiap versi ada dalam [CHANGELOG.md](CHANGELOG.md).
+
 Versi 1.4.0 lulus build Zeus CLI dan ujian simulasi. Ujian pada jam sebenar masih belum dibuat.
 
 | Perkara | Butiran |
