@@ -1,9 +1,13 @@
 {
   "name": "zikir-solat",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Zikir digital dan waktu solat Malaysia untuk Amazfit (Zepp OS)",
   "main": "app.js",
   "license": "ISC",
-  "devDependencies": { "@zeppos/device-types": "^4.0.0" },
-  "dependencies": { "@zeppos/zml": "0.0.50" }
+  "devDependencies": {
+    "@zeppos/device-types": "^4.0.0"
+  },
+  "dependencies": {
+    "@zeppos/zml": "0.0.50"
+  }
 }

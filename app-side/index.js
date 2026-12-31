@@ -8,7 +8,11 @@ async function bulan(zon, tahun, bln) {
   })
   const b = typeof r.body === 'string' ? JSON.parse(r.body) : r.body
   if (!b || !b.prayers || !b.prayers.length) throw new Error('Tiada data')
-  return b.prayers.map((p) => [p.fajr, p.syuruk, p.dhuhr, p.asr, p.maghrib, p.isha])
+  return b.prayers.map((p) => [
+    p.fajr, p.syuruk, p.dhuhr, p.asr, p.maghrib, p.isha,
+    p.imsak || p.fajr - 600,
+    Number(String(p.hijri || 0).replace(/-/g, '')) || 0,
+  ])
 }
 
 async function ambil({ zon, kini }) {

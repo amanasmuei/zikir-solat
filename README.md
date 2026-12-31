@@ -7,12 +7,12 @@
 **Tasbih digital dan waktu solat Malaysia untuk jam Amazfit**
 
 ![Zepp OS](https://img.shields.io/badge/Zepp%20OS-API%204.0%2B-0f3d2e)
-![Versi](https://img.shields.io/badge/versi-1.2.0-34d399)
+![Versi](https://img.shields.io/badge/versi-1.3.0-34d399)
 ![Bahasa](https://img.shields.io/badge/bahasa-Melayu-fbbf24)
 
 <img src="docs/animasi.gif" width="300" alt="Animasi kiraan zikir dan waktu solat">
 
-<img src="docs/pratonton.png" width="760" alt="Skrin zikir, pilihan zikir dan waktu solat">
+<img src="docs/pratonton.png" width="760" alt="Skrin zikir, waktu solat dan puasa">
 
 <sub>Pratonton simulasi dengan waktu contoh.</sub>
 
@@ -26,7 +26,8 @@
 
 - Tasbih 33 manik yang menyala mengikut kiraan, dengan warna berbeza bagi setiap zikir
 - Animasi ringan pada setiap kiraan, sasaran dan set selesai
-- Lima set: Lepas solat (33 x 3), Istighfar, Selawat, Tahlil dan kiraan bebas
+- Tujuh set: Lepas solat (33 x 3), Istighfar, Selawat, Tahlil, kiraan bebas, Zikir pagi dan Zikir petang
+- Zikir pagi dan petang naik ke atas senarai pada waktunya
 - Getaran berbeza untuk setiap kiraan, sasaran dicapai dan set selesai
 - Kira dengan menekan skrin atau butang fizikal atas
 - Reset yang boleh dibatalkan dalam 5 saat, dan jumlah zikir harian
@@ -39,9 +40,17 @@
 - Getaran dan notifikasi apabila masuk waktu
 - Berfungsi tanpa telefon selepas data dimuat turun
 
+**Puasa dan Hijrah**
+
+- Kiraan masa ke imsak dan berbuka, dengan doa berbuka
+- Mod Ramadan hidup sendiri; hari lain boleh dihidupkan untuk puasa sunat
+- Peringatan sahur sejam sebelum imsak
+- Tarikh Hijrah, hari penting akan datang, serta puasa sunat Isnin, Khamis dan Ayyamul Bidh
+- Pelarasan sehari jika pengisytiharan rasmi berbeza daripada takwim
+
 ## Status
 
-Versi 1.2.0 lulus build Zeus CLI dan ujian simulasi. Ujian pada jam sebenar masih belum dibuat.
+Versi 1.3.0 lulus build Zeus CLI dan ujian simulasi. Ujian pada jam sebenar masih belum dibuat.
 
 | Perkara | Butiran |
 | --- | --- |
@@ -87,9 +96,22 @@ Dengan telefon berdekatan, buka Zikir Solat pada jam dan tekan **Pilih zon solat
 | Tekan butang fizikal atas | Tambah satu kiraan |
 | Ikon kiri | Reset kiraan |
 | Ikon kanan | Pilih set zikir |
-| Butang bawah | Buka waktu solat, atau batalkan reset |
+| Butang bawah | Buka waktu solat atau puasa, atau batalkan reset |
+| Waktu solat > Puasa dan Hijrah | Mod puasa, doa berbuka dan hari penting |
 
 Buka app sekurang-kurangnya sekali sebulan berdekatan telefon supaya data waktu solat dikemas kini.
+
+## Sumber bacaan
+
+| Bacaan | Ulangan | Rujukan |
+| --- | --- | --- |
+| Bismillahillazi la yadurru... | 3, pagi dan petang | Hisn al-Muslim 86 |
+| Raditu billahi rabba... | 3, pagi dan petang | Hisn al-Muslim 87 |
+| A'uzu bikalimatillah... | 3, petang | Hisn al-Muslim 97 |
+| Subhanallahi wa bihamdih | 100, pagi dan petang | Hisn al-Muslim 91 |
+| Doa berbuka (Zahabaz zama-u...) | Semasa berbuka | Sunan Abu Dawud 2357 |
+
+Teks Arab belum disemak oleh ustaz atau pihak berautoriti. Pembetulan amat dialu-alukan melalui Issues.
 
 ## Pembangunan
 
@@ -102,8 +124,8 @@ zeus build    # bina pakej .zab
 app-service/   Notifikasi masuk waktu
 app-side/      Muat turun data, berjalan dalam app Zepp di telefon
 assets/        Ikon dan imej
-lib/           Logik zikir, waktu solat, zon, simpanan, penggera dan animasi
-page/          Skrin: zikir, pilihan zikir, waktu solat, zon
+lib/           Logik zikir, waktu solat, Hijrah, puasa, zon, simpanan, penggera dan animasi
+page/          Skrin: zikir, pilihan zikir, waktu solat, puasa, zon
 tools/         Skrip penjana imej dan fon
 ```
 
@@ -120,11 +142,11 @@ tools/         Skrip penjana imej dan fon
 
 ## Privasi
 
-Kiraan zikir dan tetapan disimpan pada jam sahaja. Untuk mendapatkan waktu solat, app menghantar kod zon, tahun dan bulan kepada api.waktusolat.app.
+Kiraan zikir, pilihan puasa dan tetapan disimpan pada jam sahaja. Untuk mendapatkan waktu solat, app menghantar kod zon, tahun dan bulan kepada api.waktusolat.app.
 
 ## Penghargaan
 
-- Waktu solat: JAKIM, melalui [api.waktusolat.app](https://api.waktusolat.app)
+- Waktu solat, imsak dan tarikh Hijrah: JAKIM, melalui [api.waktusolat.app](https://api.waktusolat.app)
 - Fon: [Amiri](https://github.com/aliftype/amiri) untuk teks Arab dan [Outfit](https://github.com/Outfitio/Outfit-Fonts) untuk antara muka, kedua-duanya SIL Open Font License 1.1
 - Komunikasi jam dan telefon: [ZML](https://github.com/zepp-health/zml)
 

@@ -1,13 +1,14 @@
 import * as hmUI from '@zos/ui'
 import { px } from '@zos/utils'
-import { replace } from '@zos/router'
+import { push, replace } from '@zos/router'
 import { BasePage } from '@zeppos/zml/base-page'
-import { bacaBaris, bacaGetaran, bacaZon, simpanGetaran } from '../lib/simpan'
+import { bacaBaris, bacaGetaran, bacaLaras, bacaZon, simpanGetaran } from '../lib/simpan'
 import { NAMA, baki, barisPapar, jam, langit, seterusnya } from '../lib/waktu'
+import { hijrahKini, tulisHijrah } from '../lib/hijrah'
 import { kemasKini } from '../lib/muat'
 import { jadualkan } from '../lib/penggera'
 import { gerak, hentiSemua, lembut } from '../lib/gerak'
-import { butang, imej, muncul, teks, telus } from '../lib/widget'
+import { butang, imej, muncul, suis, teks, telus } from '../lib/widget'
 import { W } from '../lib/gaya'
 
 const Y0 = 168 // baris waktu pertama
@@ -49,21 +50,16 @@ Page(
       // Tetapan di bawah, skrol untuk lihat
       imej(50, 458, 380, 80, 'baris0.png')
       teks(84, 458, 220, 80, 26, W.putih, 'Getaran', { align_h: LEFT })
-      hmUI.createWidget(hmUI.widget.SLIDE_SWITCH, {
-        x: px(320), y: px(474), w: px(84), h: px(48),
-        select_bg: 'suis1.png', un_select_bg: 'suis0.png', slide_src: 'suis_tombol.png',
-        slide_select_x: px(41), slide_un_select_x: px(5), slide_y: px(5),
-        checked: bacaGetaran(),
-        checked_change_func: (_, hidup) => {
-          simpanGetaran(hidup)
-          jadualkan()
-        },
+      suis(320, 474, bacaGetaran(), (hidup) => {
+        simpanGetaran(hidup)
+        jadualkan()
       })
       const baris = (y, text, buat) =>
         butang(50, y, 380, 80, 'baris0.png', 'baris1.png', buat, { text, text_size: px(26), color: W.putih })
-      baris(550, zon ? 'Tukar zon' : 'Pilih zon', () => replace({ url: 'page/zon' }))
-      if (zon) baris(642, 'Kemas kini', () => this.muat(true))
-      teks(90, 730, 300, 100, 20, W.malap, 'Data: JAKIM')
+      baris(550, 'Puasa dan Hijrah', () => push({ url: 'page/puasa' }))
+      baris(642, zon ? 'Tukar zon' : 'Pilih zon', () => replace({ url: 'page/zon' }))
+      if (zon) baris(734, 'Kemas kini', () => this.muat(true))
+      teks(60, 822, 360, 100, 20, W.malap, zon ? zon.label + ' (JAKIM)' : 'Data: JAKIM')
 
       this.lukis()
       this.masuk()
@@ -123,7 +119,11 @@ Page(
       const n = seterusnya(baris, kini, 1)[0]
       const aktif = waktu && n ? waktu.indexOf(n.masa) : -1
 
-      s.zon.setProperty(hmUI.prop.TEXT, esok ? 'Waktu esok' : s.label)
+      const x = hijrahKini(baris, kini, bacaLaras(baris))
+      s.zon.setProperty(
+        hmUI.prop.TEXT,
+        !x ? s.label : (esok ? 'Esok ' : x.malam ? 'Malam ' : '') + tulisHijrah(x),
+      )
       s.tajuk.setProperty(
         hmUI.prop.TEXT,
         s.mesej || (n ? n.nama + ' ' + baki(n.masa - kini) : bacaZon() ? 'Perlu kemas kini' : 'Leret, pilih zon'),

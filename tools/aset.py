@@ -106,6 +106,17 @@ ZIKIR = {
     'selawat': 'ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّد',
     'tahlil': 'لَا إِلَٰهَ إِلَّا ٱللَّٰه',
     'bebas': 'ذِكْر',
+    'wabihamdih': 'سُبْحَانَ ٱللَّٰهِ وَبِحَمْدِهِ',
+    'pagi': 'أَذْكَارُ ٱلصَّبَاح',
+    'petang': 'أَذْكَارُ ٱلْمَسَاء',
+}
+SAIZ = {'selawat': 31, 'wabihamdih': 33}
+# Bacaan panjang. Rujukan: Hisn al-Muslim 86, 87, 97; doa berbuka Abu Dawud 2357.
+PANJANG = {
+    'bismillah': ('بِسْمِ ٱللَّٰهِ ٱلَّذِي لَا يَضُرُّ مَعَ ٱسْمِهِ<br>شَيْءٌ فِي ٱلْأَرْضِ وَلَا فِي ٱلسَّمَاءِ<br>وَهُوَ ٱلسَّمِيعُ ٱلْعَلِيمُ', 320, 27, 42),
+    'raditu': ('رَضِيتُ بِٱللَّٰهِ رَبًّا وَبِٱلْإِسْلَامِ دِينًا<br>وَبِمُحَمَّدٍ نَبِيًّا', 320, 29, 56),
+    'auzu': ('أَعُوذُ بِكَلِمَاتِ ٱللَّٰهِ ٱلتَّامَّاتِ<br>مِنْ شَرِّ مَا خَلَقَ', 320, 29, 56),
+    'berbuka': ('ذَهَبَ ٱلظَّمَأُ وَٱبْتَلَّتِ ٱلْعُرُوقُ<br>وَثَبَتَ ٱلْأَجْرُ إِنْ شَاءَ ٱللَّٰهُ', 340, 31, 58),
 }
 
 gambar = {'tasbih': (S, S, tasbih()), 'kosong': (300, 270, '')}
@@ -137,7 +148,7 @@ gambar['suis_tombol'] = (38, 38, '<circle cx="19" cy="19" r="18" fill="#fff"/>')
 
 aksara = ''.join(chr(i) for i in range(32, 127))
 fon(400, 'teks.ttf', aksara)
-fon(300, 'nombor.ttf', '0123456789')
+fon(300, 'nombor.ttf', '0123456789:')
 for f in OUT.glob('*.png'):
     if f.name != 'icon.png':
         f.unlink()
@@ -155,7 +166,10 @@ with sync_playwright() as p:
     for nama, (w, h, isi) in gambar.items():
         tangkap(nama, w, h, f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block">{isi}</svg>')
     for nama, t in ZIKIR.items():
-        saiz = 31 if nama == 'selawat' else 36
+        saiz = SAIZ.get(nama, 36)
         tangkap(f'z_{nama}', 278, 80, f'<div dir=rtl style="width:278px;height:80px;overflow:hidden">{t}</div>',
                 f'font:{saiz}px/95px A;color:#fff;text-align:center;white-space:nowrap')
+    for nama, (t, w, saiz, tinggi) in PANJANG.items():
+        tangkap(f'p_{nama}', w, 140, f'<div dir=rtl style="width:{w}px;height:134px;padding-top:6px;display:flex;align-items:center;justify-content:center;text-wrap:balance"><div>{t}</div></div>',
+                f'font:{saiz}px/{tinggi}px A;color:#fff;text-align:center')
     b.close()

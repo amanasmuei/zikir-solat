@@ -6,8 +6,9 @@ import { onKey, offKey, KEY_UP, KEY_EVENT_CLICK } from '@zos/interaction'
 import { Vibrator, VIBRATOR_SCENE_SHORT_MIDDLE, VIBRATOR_SCENE_DURATION, VIBRATOR_SCENE_STRONG_REMINDER } from '@zos/sensor'
 import { BasePage } from '@zeppos/zml/base-page'
 import { SET, manik, pilihSet, sudut, tekan } from '../lib/zikir'
-import { bacaBaris, bacaJumlah, bacaZikir, bacaZon, simpanZikir, tambahJumlah } from '../lib/simpan'
+import { bacaBaris, bacaJumlah, bacaLaras, bacaPuasa, bacaZikir, bacaZon, simpanZikir, tambahJumlah } from '../lib/simpan'
 import { baki, jam, seterusnya } from '../lib/waktu'
+import { statusPuasa } from '../lib/hijrah'
 import { kemasKini } from '../lib/muat'
 import { gerak, hentiSemua, lembut, rata } from '../lib/gerak'
 import { butang, imej, muncul, teks, telus } from '../lib/widget'
@@ -22,6 +23,9 @@ const GETAR = {
 const CINCIN = { x: px(4), y: px(4), w: px(472), h: px(472), line_width: px(56) }
 const PIL_Y = 352
 const NOMBOR_Y = 164
+// Zikir panjang: teks Arab lebih besar, nombor lebih kecil
+const BIASA = { arab: [101, 86, 278, 80], nombor: [NOMBOR_Y, 130, 124] }
+const PANJANG = { arab: [80, 84, 320, 140], nombor: [222, 82, 72] }
 const CAHAYA = 120 // ketelusan cahaya tengah semasa diam
 const SATU_MANIK = 360 / 33
 
@@ -49,8 +53,9 @@ Page(
       s.kilau = imej(204, 0, 72, 72, 'kilau.png', { alpha: 0 })
 
       s.jumlah = teks(130, 50, 220, 32, 22, W.malap)
-      s.arab = imej(101, 86, 278, 80, l.imej)
-      s.nombor = teks(100, NOMBOR_Y, 280, 130, 124, W.putih, '', { font: FON_NOMBOR })
+      s.susun = l.panjang ? PANJANG : BIASA
+      s.arab = imej(...s.susun.arab, l.imej)
+      s.nombor = teks(110, s.susun.nombor[0], 260, s.susun.nombor[1], s.susun.nombor[2], W.putih, '', { font: FON_NOMBOR })
       s.nama = teks(100, 302, 280, 38, 26, l.warna)
 
       // Seluruh bahagian tengah boleh ditekan
@@ -125,7 +130,7 @@ Page(
       this.putarCincin(220)
       this.lompatNombor()
       this.denyutCahaya()
-      if (zikirBaru) muncul('arab', s.arab, 86)
+      if (zikirBaru) muncul('arab', s.arab, s.susun.arab[1])
       if (zikirBaru || manik(k.kira, sasaran) !== manik(dulu.kira, sasaran)) this.kilauManik()
       if (getar !== 'biasa') this.riak()
       if (getar === 'tamat') this.raikan()
@@ -134,7 +139,7 @@ Page(
     tekanPil() {
       const s = this.state
       if (!s.undur) {
-        push({ url: 'page/solat' })
+        push({ url: s.pilPuasa ? 'page/puasa' : 'page/solat' })
         return
       }
       const { k } = s.undur
@@ -178,7 +183,11 @@ Page(
       s.nombor.setProperty(hmUI.prop.TEXT, String(s.k.kira))
       if (s.imej !== l.imej) {
         s.imej = l.imej
-        s.arab.setProperty(hmUI.prop.SRC, l.imej)
+        s.susun = l.panjang ? PANJANG : BIASA
+        const [x, y, w, h] = s.susun.arab
+        const [ny, nh, saiz] = s.susun.nombor
+        s.arab.setProperty(hmUI.prop.MORE, { x: px(x), y: px(y), w: px(w), h: px(h), src: l.imej })
+        s.nombor.setProperty(hmUI.prop.MORE, { y: px(ny), h: px(nh), text_size: px(saiz) })
         s.cahaya.setProperty(hmUI.prop.SRC, l.cahaya)
       }
       s.nama.setProperty(hmUI.prop.MORE, {
@@ -198,7 +207,11 @@ Page(
     lukisPil() {
       const s = this.state
       const kini = Math.floor(Date.now() / 1000)
-      const n = seterusnya(s.baris, kini, 1)[0]
+      let n = seterusnya(s.baris, kini, 1)[0]
+      // Semasa berpuasa, Maghrib menjadi Berbuka dan imsak ditunjuk sebelum Subuh
+      const st = n && statusPuasa(s.baris, kini, bacaPuasa(), bacaLaras(s.baris))
+      s.pilPuasa = !!st && ((st.fasa === 'puasa' && n.nama === 'Maghrib') || (st.fasa === 'sahur' && n.nama === 'Subuh'))
+      if (s.pilPuasa) n = { nama: st.nama, masa: st.ke }
       const text = s.undur
         ? 'Batal reset'
         : n
@@ -220,8 +233,8 @@ Page(
       this.putarCincin(800)
       this.denyutCahaya()
       muncul('jumlah', s.jumlah, 50, { tunda: 80, jarak: -10 })
-      muncul('arab', s.arab, 86, { tunda: 140 })
-      muncul('nombor', s.nombor, NOMBOR_Y, { tunda: 200, jarak: 22 })
+      muncul('arab', s.arab, s.susun.arab[1], { tunda: 140 })
+      muncul('nombor', s.nombor, s.susun.nombor[0], { tunda: 200, jarak: 22 })
       muncul('nama', s.nama, 302, { tunda: 280 })
       this.naikPil()
     },
@@ -242,11 +255,11 @@ Page(
       })
     },
     lompatNombor() {
-      const { nombor } = this.state
+      const { nombor, susun } = this.state
       gerak('nombor', {
         tempoh: 180,
         ubah: (t) => {
-          nombor.setProperty(hmUI.prop.Y, px(NOMBOR_Y + 14 * (1 - t)))
+          nombor.setProperty(hmUI.prop.Y, px(susun.nombor[0] + 14 * (1 - t)))
           telus(nombor, 110 + 145 * t)
         },
       })
