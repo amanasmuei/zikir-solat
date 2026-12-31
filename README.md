@@ -165,7 +165,7 @@ Kiraan zikir, jejak solat, qada, pilihan puasa dan tetapan disimpan pada jam sah
 ## Penghargaan
 
 - Waktu solat, imsak dan tarikh Hijrah: JAKIM, melalui [api.waktusolat.app](https://api.waktusolat.app)
-- Teks al-Quran: The Noble Qur'an Encyclopedia, melalui [quran-json](https://github.com/risan/quran-json) (CC BY 4.0), dengan tanda tanwin dipiawaikan untuk fon Amiri
+- Teks al-Quran: The Noble Qur'an Encyclopedia, melalui [quran-json](https://github.com/risan/quran-json) (CC BY-SA 4.0), dengan tanda tanwin dipiawaikan untuk fon Amiri
 - Fon: [Amiri](https://github.com/aliftype/amiri) untuk teks Arab dan [Outfit](https://github.com/Outfitio/Outfit-Fonts) untuk antara muka, kedua-duanya SIL Open Font License 1.1
 - Komunikasi jam dan telefon: [ZML](https://github.com/zepp-health/zml)
 
