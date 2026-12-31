@@ -2,7 +2,7 @@
 
 Perubahan penting dalam Zikir Solat. Versi terbaharu di atas.
 
-## Belum dikeluarkan
+## 1.4.1
 
 ### Dibaiki
 

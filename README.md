@@ -7,7 +7,7 @@
 **Tasbih digital dan waktu solat Malaysia untuk jam Amazfit**
 
 ![Zepp OS](https://img.shields.io/badge/Zepp%20OS-API%204.0%2B-0f3d2e)
-![Versi](https://img.shields.io/badge/versi-1.4.0-34d399)
+![Versi](https://img.shields.io/badge/versi-1.4.1-34d399)
 ![Bahasa](https://img.shields.io/badge/bahasa-Melayu-fbbf24)
 
 <img src="docs/animasi.gif" width="300" alt="Animasi kiraan zikir dan waktu solat">
@@ -65,7 +65,7 @@
 
 Senarai perubahan setiap versi ada dalam [CHANGELOG.md](CHANGELOG.md).
 
-Versi 1.4.0 lulus build Zeus CLI dan ujian simulasi. Ujian pada jam sebenar masih belum dibuat.
+Versi 1.4.1 lulus build Zeus CLI dan ujian simulasi. Ujian pada jam sebenar masih belum dibuat.
 
 | Perkara | Butiran |
 | --- | --- |
