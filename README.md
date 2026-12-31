@@ -7,8 +7,10 @@
 **Tasbih digital dan waktu solat Malaysia untuk jam Amazfit**
 
 ![Zepp OS](https://img.shields.io/badge/Zepp%20OS-API%204.0%2B-0f3d2e)
-![Versi](https://img.shields.io/badge/versi-1.1.0-34d399)
+![Versi](https://img.shields.io/badge/versi-1.2.0-34d399)
 ![Bahasa](https://img.shields.io/badge/bahasa-Melayu-fbbf24)
+
+<img src="docs/animasi.gif" width="300" alt="Animasi kiraan zikir dan waktu solat">
 
 <img src="docs/pratonton.png" width="760" alt="Skrin zikir, pilihan zikir dan waktu solat">
 
@@ -22,7 +24,8 @@
 
 **Zikir**
 
-- Cincin 33 manik yang menyala mengikut kiraan, dengan warna berbeza bagi setiap zikir
+- Tasbih 33 manik yang menyala mengikut kiraan, dengan warna berbeza bagi setiap zikir
+- Animasi ringan pada setiap kiraan, sasaran dan set selesai
 - Lima set: Lepas solat (33 x 3), Istighfar, Selawat, Tahlil dan kiraan bebas
 - Getaran berbeza untuk setiap kiraan, sasaran dicapai dan set selesai
 - Kira dengan menekan skrin atau butang fizikal atas
@@ -31,13 +34,14 @@
 **Waktu solat**
 
 - Data JAKIM untuk 60 zon di seluruh Malaysia, dipilih terus pada jam
-- Solat seterusnya disorot, dengan kiraan masa yang tinggal
+- Pemandangan langit yang berubah dari Subuh hingga Isyak
+- Solat seterusnya disorot, dengan masa yang tinggal; selepas Isyak, waktu esok dipaparkan
 - Getaran dan notifikasi apabila masuk waktu
 - Berfungsi tanpa telefon selepas data dimuat turun
 
 ## Status
 
-Versi 1.1.0 lulus build Zeus CLI dan ujian simulasi. Ujian pada jam sebenar masih belum dibuat.
+Versi 1.2.0 lulus build Zeus CLI dan ujian simulasi. Ujian pada jam sebenar masih belum dibuat.
 
 | Perkara | Butiran |
 | --- | --- |
@@ -98,9 +102,9 @@ zeus build    # bina pakej .zab
 app-service/   Notifikasi masuk waktu
 app-side/      Muat turun data, berjalan dalam app Zepp di telefon
 assets/        Ikon dan imej
-lib/           Logik zikir, waktu solat, zon, simpanan dan penggera
+lib/           Logik zikir, waktu solat, zon, simpanan, penggera dan animasi
 page/          Skrin: zikir, pilihan zikir, waktu solat, zon
-tools/         Skrip penjana imej
+tools/         Skrip penjana imej dan fon
 ```
 
 | Untuk mengubah | Sunting |
@@ -108,7 +112,8 @@ tools/         Skrip penjana imej
 | Set zikir dan sasaran | `lib/zikir.js` |
 | Warna | `lib/gaya.js` |
 | Senarai zon | `lib/zon.js` |
-| Imej dan teks Arab | `tools/aset.py` |
+| Animasi | `lib/gerak.js` |
+| Imej, fon dan teks Arab | `tools/aset.py` |
 
 `appId` dalam `app.json` hanya untuk ujian. Untuk menerbitkan app, daftar di [Zepp Open Platform](https://console.zepp.com) dan gantikannya dengan `appId` anda.
 
@@ -119,7 +124,7 @@ Kiraan zikir dan tetapan disimpan pada jam sahaja. Untuk mendapatkan waktu solat
 ## Penghargaan
 
 - Waktu solat: JAKIM, melalui [api.waktusolat.app](https://api.waktusolat.app)
-- Teks Arab: fon [Amiri](https://github.com/aliftype/amiri), lesen SIL Open Font License 1.1
+- Fon: [Amiri](https://github.com/aliftype/amiri) untuk teks Arab dan [Outfit](https://github.com/Outfitio/Outfit-Fonts) untuk antara muka, kedua-duanya SIL Open Font License 1.1
 - Komunikasi jam dan telefon: [ZML](https://github.com/zepp-health/zml)
 
 Projek ini bebas dan tiada kaitan rasmi dengan JAKIM, Amazfit atau Zepp Health.

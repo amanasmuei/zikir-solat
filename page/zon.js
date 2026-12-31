@@ -3,6 +3,7 @@ import { replace } from '@zos/router'
 import { scrollTo } from '@zos/page'
 import { ZON } from '../lib/zon'
 import { bacaZon, simpanZon } from '../lib/simpan'
+import { hentiSemua } from '../lib/gerak'
 import { senarai } from '../lib/senarai'
 
 Page({
@@ -34,8 +35,13 @@ Page({
   },
 
   papar(tajuk, item) {
+    hentiSemua() // gerakan lama merujuk widget yang akan dipadam
     this.state.widget.forEach((w) => hmUI.deleteWidget(w))
     this.state.widget = senarai(tajuk, item)
     scrollTo({ y: 0 })
+  },
+
+  onDestroy() {
+    hentiSemua()
   },
 })
