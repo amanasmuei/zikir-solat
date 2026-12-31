@@ -6,8 +6,10 @@ import { onKey, offKey, KEY_UP, KEY_EVENT_CLICK } from '@zos/interaction'
 import { Vibrator, VIBRATOR_SCENE_SHORT_MIDDLE, VIBRATOR_SCENE_DURATION, VIBRATOR_SCENE_STRONG_REMINDER } from '@zos/sensor'
 import { BasePage } from '@zeppos/zml/base-page'
 import { SET, manik, pilihSet, sudut, tekan } from '../lib/zikir'
-import { bacaBaris, bacaJumlah, bacaLaras, bacaPuasa, bacaZikir, bacaZon, simpanZikir, tambahJumlah } from '../lib/simpan'
-import { baki, jam, seterusnya } from '../lib/waktu'
+import { bacaBaris, bacaJumlah, bacaJejak, bacaLaras, bacaNiat, bacaPuasa, bacaZikir, bacaZon, simpanJejak, simpanZikir, tambahJumlah } from '../lib/simpan'
+import { NIAT } from '../lib/niat'
+import { FARDU, solatSemasa, sudah, togol } from '../lib/jejak'
+import { baki, barisHariIni, hari, jam, seterusnya } from '../lib/waktu'
 import { statusPuasa } from '../lib/hijrah'
 import { kemasKini } from '../lib/muat'
 import { gerak, hentiSemua, lembut, rata } from '../lib/gerak'
@@ -41,7 +43,7 @@ Page(
       s.sudut = 0
       s.pilY = PIL_Y
       setPageBrightTime({ brightTime: 60000 })
-      const l = this.zikirKini()
+      const l = this.paparan()
 
       // Cincin warna di bawah, kemudian topeng dengan 33 lubang manik
       hmUI.createWidget(hmUI.widget.ARC, { ...CINCIN, start_angle: 0, end_angle: 360, color: W.manik })
@@ -52,7 +54,7 @@ Page(
       s.riak = imej(160, 150, 160, 160, 'riak.png', { alpha: 0 })
       s.kilau = imej(204, 0, 72, 72, 'kilau.png', { alpha: 0 })
 
-      s.jumlah = teks(130, 50, 220, 32, 22, W.malap)
+      s.jumlah = teks(110, 50, 260, 32, 22, W.malap)
       s.susun = l.panjang ? PANJANG : BIASA
       s.arab = imej(...s.susun.arab, l.imej)
       s.nombor = teks(110, s.susun.nombor[0], 260, s.susun.nombor[1], s.susun.nombor[2], W.putih, '', { font: FON_NOMBOR })
@@ -88,7 +90,10 @@ Page(
       const dulu = s.k.set
       s.k = bacaZikir()
       s.baris = bacaBaris()
-      if (s.k.set !== dulu) this.buangUndur()
+      if (s.k.set !== dulu) {
+        this.buangUndur()
+        this.buangTawaran()
+      }
       this.lukisZikir()
       this.lukisPil()
       if (s.k.set !== dulu) this.masuk()
@@ -97,6 +102,12 @@ Page(
     zikirKini() {
       const { k } = this.state
       return SET[k.set].langkah[k.langkah]
+    },
+    // Apa yang ditunjuk: zikir semasa, atau doa untuk orang tersayang apabila set tamat
+    paparan() {
+      const l = this.zikirKini()
+      const { doa } = NIAT[bacaNiat()]
+      return this.state.k.selesai && doa ? { ...l, imej: doa, panjang: true } : l
     },
 
     // Muat turun waktu solat di belakang tabir. Tanpa telefon, data lama terus dipakai.
@@ -122,6 +133,8 @@ Page(
       s.getar.start()
       tambahJumlah()
       this.buangUndur()
+      this.buangTawaran()
+      const imejDulu = s.imej
       this.tetapkan(k)
 
       const zikirBaru = k.langkah !== dulu.langkah
@@ -130,14 +143,47 @@ Page(
       this.putarCincin(220)
       this.lompatNombor()
       this.denyutCahaya()
-      if (zikirBaru) muncul('arab', s.arab, s.susun.arab[1])
+      if (s.imej !== imejDulu) muncul('arab', s.arab, s.susun.arab[1])
       if (zikirBaru || manik(k.kira, sasaran) !== manik(dulu.kira, sasaran)) this.kilauManik()
       if (getar !== 'biasa') this.riak()
-      if (getar === 'tamat') this.raikan()
+      if (getar === 'tamat') {
+        this.raikan()
+        if (k.set === 0) this.tawarTanda()
+      }
+    },
+
+    // Selepas zikir lepas solat, pil bawah menawarkan untuk menanda solat semasa
+    tawarTanda() {
+      const s = this.state
+      const kini = Math.floor(Date.now() / 1000)
+      const t = solatSemasa(barisHariIni(s.baris, kini), kini, hari(kini))
+      if (!t || sudah(bacaJejak(t.hari), t.i)) return
+      s.tawaran = { ...t, masa: setTimeout(() => this.buangTawaran(), 12000) }
+      this.naikPil()
+    },
+    terimaTawaran() {
+      const s = this.state
+      const { i, hari: h, masa } = s.tawaran
+      const mask = bacaJejak(h)
+      if (!sudah(mask, i)) simpanJejak(h, togol(mask, i))
+      clearTimeout(masa)
+      s.tawaran = { i, siap: true, masa: setTimeout(() => this.buangTawaran(), 2500) }
+      this.naikPil()
+    },
+    buangTawaran() {
+      const s = this.state
+      if (!s.tawaran) return
+      clearTimeout(s.tawaran.masa)
+      s.tawaran = null
+      this.lukisPil()
     },
 
     tekanPil() {
       const s = this.state
+      if (s.tawaran) {
+        if (!s.tawaran.siap) this.terimaTawaran()
+        return
+      }
       if (!s.undur) {
         push({ url: s.pilPuasa ? 'page/puasa' : 'page/solat' })
         return
@@ -153,6 +199,7 @@ Page(
     reset() {
       const s = this.state
       if (!s.k.kira && !s.k.langkah) return
+      this.buangTawaran()
       if (s.undur) clearTimeout(s.undur.masa)
       s.undur = { k: s.k, masa: setTimeout(() => this.buangUndur(), 5000) }
       this.tetapkan(pilihSet(s.k.set))
@@ -178,8 +225,9 @@ Page(
 
     lukisZikir() {
       const s = this.state
-      const l = this.zikirKini()
-      s.jumlah.setProperty(hmUI.prop.TEXT, 'Hari ini ' + bacaJumlah())
+      const l = this.paparan()
+      const niat = NIAT[bacaNiat()]
+      s.jumlah.setProperty(hmUI.prop.TEXT, niat.doa ? 'Untuk ' + niat.teks.toLowerCase() : 'Hari ini ' + bacaJumlah())
       s.nombor.setProperty(hmUI.prop.TEXT, String(s.k.kira))
       if (s.imej !== l.imej) {
         s.imej = l.imej
@@ -192,7 +240,7 @@ Page(
       }
       s.nama.setProperty(hmUI.prop.MORE, {
         color: l.warna,
-        text: s.k.selesai ? 'Selesai' : l.sasaran ? l.teks + '  /' + l.sasaran : l.teks,
+        text: s.k.selesai ? (niat.doa ? 'Doa untuk mereka' : 'Selesai') : l.sasaran ? l.teks + '  /' + l.sasaran : l.teks,
       })
     },
 
@@ -212,15 +260,20 @@ Page(
       const st = n && statusPuasa(s.baris, kini, bacaPuasa(), bacaLaras(s.baris))
       s.pilPuasa = !!st && ((st.fasa === 'puasa' && n.nama === 'Maghrib') || (st.fasa === 'sahur' && n.nama === 'Subuh'))
       if (s.pilPuasa) n = { nama: st.nama, masa: st.ke }
-      const text = s.undur
-        ? 'Batal reset'
-        : n
-          ? n.nama + '  ' + (n.masa - kini <= 3600 ? baki(n.masa - kini) : jam(n.masa))
-          : bacaZon()
-            ? 'Kemas kini waktu'
-            : 'Pilih zon solat'
+      let text = bacaZon() ? 'Kemas kini waktu' : 'Pilih zon solat'
+      let color = W.putih
+      if (s.undur) {
+        text = 'Batal reset'
+        color = W.emas
+      } else if (s.tawaran) {
+        const nama = FARDU[s.tawaran.i]
+        text = s.tawaran.siap ? nama + ' ditanda' : 'Tanda ' + nama + '?'
+        color = W.hijau
+      } else if (n) {
+        text = n.nama + '  ' + (n.masa - kini <= 3600 ? baki(n.masa - kini) : jam(n.masa))
+      }
       s.pil.setProperty(hmUI.prop.MORE, {
-        x: px(125), y: px(s.pilY), w: px(230), h: px(58), text, color: s.undur ? W.emas : W.putih,
+        x: px(125), y: px(s.pilY), w: px(230), h: px(58), text, color,
       })
     },
 
@@ -309,6 +362,7 @@ Page(
       hentiSemua()
       clearInterval(s.detik)
       if (s.undur) clearTimeout(s.undur.masa)
+      if (s.tawaran) clearTimeout(s.tawaran.masa)
       if (s.getar) s.getar.stop()
       offKey()
     },

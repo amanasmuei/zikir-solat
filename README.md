@@ -7,12 +7,14 @@
 **Tasbih digital dan waktu solat Malaysia untuk jam Amazfit**
 
 ![Zepp OS](https://img.shields.io/badge/Zepp%20OS-API%204.0%2B-0f3d2e)
-![Versi](https://img.shields.io/badge/versi-1.3.0-34d399)
+![Versi](https://img.shields.io/badge/versi-1.4.0-34d399)
 ![Bahasa](https://img.shields.io/badge/bahasa-Melayu-fbbf24)
 
 <img src="docs/animasi.gif" width="300" alt="Animasi kiraan zikir dan waktu solat">
 
 <img src="docs/pratonton.png" width="760" alt="Skrin zikir, waktu solat dan puasa">
+
+<img src="docs/pratonton-jejak.png" width="760" alt="Doa untuk orang tersayang dan jejak solat">
 
 <sub>Pratonton simulasi dengan waktu contoh.</sub>
 
@@ -40,6 +42,17 @@
 - Getaran dan notifikasi apabila masuk waktu
 - Berfungsi tanpa telefon selepas data dimuat turun
 
+**Jejak solat dan qada**
+
+- Lima mutiara untuk lima solat, hari ini dan semalam, tanpa markah atau rekod lama
+- Baki qada bagi setiap solat fardu
+- Selepas zikir lepas solat, app menawarkan untuk menanda solat semasa
+
+**Zikir untuk orang tersayang**
+
+- Pilih ibu bapa, keluarga, yang telah pergi atau semua Muslim
+- Apabila set selesai, doa daripada al-Quran dipaparkan
+
 **Puasa dan Hijrah**
 
 - Kiraan masa ke imsak dan berbuka, dengan doa berbuka
@@ -50,7 +63,7 @@
 
 ## Status
 
-Versi 1.3.0 lulus build Zeus CLI dan ujian simulasi. Ujian pada jam sebenar masih belum dibuat.
+Versi 1.4.0 lulus build Zeus CLI dan ujian simulasi. Ujian pada jam sebenar masih belum dibuat.
 
 | Perkara | Butiran |
 | --- | --- |
@@ -97,6 +110,8 @@ Dengan telefon berdekatan, buka Zikir Solat pada jam dan tekan **Pilih zon solat
 | Ikon kiri | Reset kiraan |
 | Ikon kanan | Pilih set zikir |
 | Butang bawah | Buka waktu solat atau puasa, atau batalkan reset |
+| Waktu solat > Jejak solat | Tanda solat dan kira qada |
+| Pilih zikir > Untuk | Pilih niat zikir |
 | Waktu solat > Puasa dan Hijrah | Mod puasa, doa berbuka dan hari penting |
 
 Buka app sekurang-kurangnya sekali sebulan berdekatan telefon supaya data waktu solat dikemas kini.
@@ -110,6 +125,9 @@ Buka app sekurang-kurangnya sekali sebulan berdekatan telefon supaya data waktu 
 | A'uzu bikalimatillah... | 3, petang | Hisn al-Muslim 97 |
 | Subhanallahi wa bihamdih | 100, pagi dan petang | Hisn al-Muslim 91 |
 | Doa berbuka (Zahabaz zama-u...) | Semasa berbuka | Sunan Abu Dawud 2357 |
+| Doa untuk ibu bapa | Selepas set | Petikan al-Isra 17:24 |
+| Doa untuk keluarga | Selepas set | Petikan al-Furqan 25:74 |
+| Doa untuk yang telah pergi dan semua Muslim | Selepas set | Petikan al-Hasyr 59:10 |
 
 Teks Arab belum disemak oleh ustaz atau pihak berautoriti. Pembetulan amat dialu-alukan melalui Issues.
 
@@ -124,8 +142,8 @@ zeus build    # bina pakej .zab
 app-service/   Notifikasi masuk waktu
 app-side/      Muat turun data, berjalan dalam app Zepp di telefon
 assets/        Ikon dan imej
-lib/           Logik zikir, waktu solat, Hijrah, puasa, zon, simpanan, penggera dan animasi
-page/          Skrin: zikir, pilihan zikir, waktu solat, puasa, zon
+lib/           Logik zikir, waktu solat, Hijrah, puasa, jejak, zon, simpanan, penggera dan animasi
+page/          Skrin: zikir, pilihan zikir, niat, waktu solat, puasa, jejak, zon
 tools/         Skrip penjana imej dan fon
 ```
 
@@ -142,11 +160,12 @@ tools/         Skrip penjana imej dan fon
 
 ## Privasi
 
-Kiraan zikir, pilihan puasa dan tetapan disimpan pada jam sahaja. Untuk mendapatkan waktu solat, app menghantar kod zon, tahun dan bulan kepada api.waktusolat.app.
+Kiraan zikir, jejak solat, qada, pilihan puasa dan tetapan disimpan pada jam sahaja. Untuk mendapatkan waktu solat, app menghantar kod zon, tahun dan bulan kepada api.waktusolat.app.
 
 ## Penghargaan
 
 - Waktu solat, imsak dan tarikh Hijrah: JAKIM, melalui [api.waktusolat.app](https://api.waktusolat.app)
+- Teks al-Quran: The Noble Qur'an Encyclopedia, melalui [quran-json](https://github.com/risan/quran-json) (CC BY 4.0), dengan tanda tanwin dipiawaikan untuk fon Amiri
 - Fon: [Amiri](https://github.com/aliftype/amiri) untuk teks Arab dan [Outfit](https://github.com/Outfitio/Outfit-Fonts) untuk antara muka, kedua-duanya SIL Open Font License 1.1
 - Komunikasi jam dan telefon: [ZML](https://github.com/zepp-health/zml)
 

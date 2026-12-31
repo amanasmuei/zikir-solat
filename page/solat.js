@@ -57,9 +57,10 @@ Page(
       const baris = (y, text, buat) =>
         butang(50, y, 380, 80, 'baris0.png', 'baris1.png', buat, { text, text_size: px(26), color: W.putih })
       baris(550, 'Puasa dan Hijrah', () => push({ url: 'page/puasa' }))
-      baris(642, zon ? 'Tukar zon' : 'Pilih zon', () => replace({ url: 'page/zon' }))
-      if (zon) baris(734, 'Kemas kini', () => this.muat(true))
-      teks(60, 822, 360, 100, 20, W.malap, zon ? zon.label + ' (JAKIM)' : 'Data: JAKIM')
+      baris(642, 'Jejak solat', () => push({ url: 'page/jejak' }))
+      baris(734, zon ? 'Tukar zon' : 'Pilih zon', () => replace({ url: 'page/zon' }))
+      if (zon) baris(826, 'Kemas kini', () => this.muat(true))
+      teks(60, 914, 360, 100, 20, W.malap, zon ? zon.label + ' (JAKIM)' : 'Data: JAKIM')
 
       this.lukis()
       this.masuk()

@@ -96,6 +96,8 @@ def kapsul(w, h, r, atas, bawah, garis):
 GELAP, TEKAN, AKTIF = ('#1b2a2c', '#111b1d', '#2c4144'), ('#34504f', '#243a3a', '#5b8480'), ('#14493a', '#0c2f26', '#34d399')
 IKON = {
     'reset': '<path d="M21 32a11 11 0 1 0 3.6-8.1"/><path d="M24 17v7h7"/>',
+    'tolak': '<path d="M22 32h20"/>',
+    'tambah': '<path d="M22 32h20M32 22v20"/>',
     'senarai': '<path d="M28 23h14M28 32h14M28 41h14"/><path d="M21 23h.01M21 32h.01M21 41h.01"/>',
 }
 ZIKIR = {
@@ -117,6 +119,11 @@ PANJANG = {
     'raditu': ('رَضِيتُ بِٱللَّٰهِ رَبًّا وَبِٱلْإِسْلَامِ دِينًا<br>وَبِمُحَمَّدٍ نَبِيًّا', 320, 29, 56),
     'auzu': ('أَعُوذُ بِكَلِمَاتِ ٱللَّٰهِ ٱلتَّامَّاتِ<br>مِنْ شَرِّ مَا خَلَقَ', 320, 29, 56),
     'berbuka': ('ذَهَبَ ٱلظَّمَأُ وَٱبْتَلَّتِ ٱلْعُرُوقُ<br>وَثَبَتَ ٱلْأَجْرُ إِنْ شَاءَ ٱللَّٰهُ', 340, 31, 58),
+    # Petikan al-Quran, disalin daripada pakej quran-json (The Noble Qur'an Encyclopedia).
+    # Tanwin terbuka ditukar kepada tanda piawai kerana kod asalnya khas untuk fon Mushaf Madinah.
+    'doa_ibubapa': ('رَّبِّ ٱرۡحَمۡهُمَا<br>كَمَا رَبَّيَانِي صَغِيرًا', 320, 31, 58),  # 17:24
+    'doa_mukmin': ('رَبَّنَا ٱغۡفِرۡ لَنَا وَلِإِخۡوَٰنِنَا<br>ٱلَّذِينَ سَبَقُونَا بِٱلۡإِيمَٰنِ', 320, 28, 56),  # 59:10
+    'doa_keluarga': ('رَبَّنَا هَبۡ لَنَا مِنۡ أَزۡوَٰجِنَا<br>وَذُرِّيَّـٰتِنَا قُرَّةَ أَعۡيُنٍ', 320, 29, 58),  # 25:74
 }
 
 gambar = {'tasbih': (S, S, tasbih()), 'kosong': (300, 270, '')}
@@ -141,6 +148,17 @@ for i, k in enumerate((GELAP, TEKAN)):
         gambar[f'{nama}{i}'] = (64, 64, kapsul(64, 64, 31, *k) + f'<g fill="none" stroke="#e2efec" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">{d}</g>')
 gambar['baris_aktif'] = (380, 80, kapsul(380, 80, 39, *AKTIF))
 gambar['kad_aktif'] = (400, 100, kapsul(400, 100, 34, *AKTIF))
+gambar['kad_kosong'] = (400, 100, '')
+MUTIARA = {'mutiara0': ('#6d858c', '#33474f', '#131d21'), 'mutiara1': ('#d6fff0', '#34d399', '#0a7352'),
+           'mutiara2': ('#26343a', '#141d21', '#0a0f11')}  # belum, sudah, belum masuk waktu
+for nama, (a, t, h) in MUTIARA.items():
+    gambar[nama] = (104, 104, f'<defs><radialGradient id="g" cx=".36" cy=".28" r=".85"><stop stop-color="{a}"/><stop offset=".38" stop-color="{t}"/>'
+                    f'<stop offset="1" stop-color="{h}"/></radialGradient></defs><circle cx="52" cy="52" r="48" fill="url(#g)"/>'
+                    f'<ellipse cx="38" cy="22" rx="13" ry="6" fill="#fff" opacity="{.1 if nama == 'mutiara2' else .35}" transform="rotate(-24 38 22)"/>')
+gambar['mutiara_kosong'] = (104, 104, '')
+gambar['mutiara_tekan'] = (104, 104, '<circle cx="52" cy="52" r="48" fill="#fff" fill-opacity=".2"/>')
+gambar['tengah_kosong'] = (150, 110, '')
+gambar['tengah_tekan'] = (150, 110, '<rect width="150" height="110" rx="40" fill="#fff" fill-opacity=".1"/>')
 gambar['kad_tekan'] = (400, 100, '<rect width="400" height="100" rx="34" fill="#fff" fill-opacity=".14"/>')
 gambar['suis1'] = (84, 48, kapsul(84, 48, 23, '#34d399', '#10b981', '#6ee7b7'))
 gambar['suis0'] = (84, 48, kapsul(84, 48, 23, '#33474a', '#263638', '#4a6165'))
