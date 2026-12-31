@@ -114,6 +114,7 @@ tools/         Skrip penjana imej dan fon
 | Senarai zon | `lib/zon.js` |
 | Animasi | `lib/gerak.js` |
 | Imej, fon dan teks Arab | `tools/aset.py` |
+| Ikon app (4 reka bentuk) | `tools/ikon.py` |
 
 `appId` dalam `app.json` hanya untuk ujian. Untuk menerbitkan app, daftar di [Zepp Open Platform](https://console.zepp.com) dan gantikannya dengan `appId` anda.
 
