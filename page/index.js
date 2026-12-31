@@ -2,10 +2,11 @@ import * as hmUI from '@zos/ui'
 import { px } from '@zos/utils'
 import { push } from '@zos/router'
 import { setPageBrightTime } from '@zos/display'
+import { onKey, offKey, KEY_UP, KEY_EVENT_CLICK } from '@zos/interaction'
 import { Vibrator, VIBRATOR_SCENE_SHORT_MIDDLE, VIBRATOR_SCENE_DURATION, VIBRATOR_SCENE_STRONG_REMINDER } from '@zos/sensor'
 import { BasePage } from '@zeppos/zml/base-page'
-import { SET, tekan, tukarSet, semula } from '../lib/zikir'
-import { bacaBaris, bacaZikir, bacaZon, simpanZikir } from '../lib/simpan'
+import { SET, pilihSet, sudut, tekan } from '../lib/zikir'
+import { bacaBaris, bacaJumlah, bacaZikir, bacaZon, simpanZikir, tambahJumlah } from '../lib/simpan'
 import { baki, jam, seterusnya } from '../lib/waktu'
 import { kemasKini } from '../lib/muat'
 import { W } from '../lib/gaya'
@@ -15,13 +16,22 @@ const GETAR = {
   penuh: VIBRATOR_SCENE_DURATION,
   tamat: VIBRATOR_SCENE_STRONG_REMINDER,
 }
-const CINCIN = { x: px(8), y: px(8), w: px(464), h: px(464), line_width: px(10) }
+// Lebih tebal daripada manik; topeng menutup lebihannya
+const CINCIN = { x: px(4), y: px(4), w: px(472), h: px(472), line_width: px(56) }
+const PIL = { x: px(125), y: px(350), w: px(230), h: px(56) }
 
-const teks = (y, h, text_size, color, x = 60) =>
+const imej = (x, y, w, h, src) =>
+  hmUI.createWidget(hmUI.widget.IMG, { x: px(x), y: px(y), w: px(w), h: px(h), src, auto_scale: true })
+const teks = (y, h, text_size, color) =>
   hmUI.createWidget(hmUI.widget.TEXT, {
-    x: px(x), y: px(y), w: px(480 - 2 * x), h: px(h),
+    x: px(100), y: px(y), w: px(280), h: px(h),
     text_size: px(text_size), color, text: '',
     align_h: hmUI.align.CENTER_H, align_v: hmUI.align.CENTER_V,
+  })
+const ikon = (x, nama, click_func) =>
+  hmUI.createWidget(hmUI.widget.BUTTON, {
+    x: px(x), y: px(208), w: px(64), h: px(64), text: '',
+    normal_src: nama + '0.png', press_src: nama + '1.png', click_func,
   })
 
 Page(
@@ -35,52 +45,52 @@ Page(
       s.getar = new Vibrator()
       setPageBrightTime({ brightTime: 60000 })
 
-      hmUI.createWidget(hmUI.widget.ARC, { ...CINCIN, start_angle: 0, end_angle: 360, color: W.kelabu })
+      // Cincin tasbih: dua lengkok di bawah topeng yang berlubang 33 manik
+      hmUI.createWidget(hmUI.widget.ARC, { ...CINCIN, start_angle: 0, end_angle: 360, color: W.manik })
       s.cincin = hmUI.createWidget(hmUI.widget.ARC, { ...CINCIN, start_angle: -90, end_angle: -90, color: W.hijau })
-      s.solat = teks(36, 38, 28, W.putih, 100)
-      s.baki = teks(72, 32, 22, W.malap, 80)
-      s.nama = teks(322, 40, 30, W.hijau)
-      s.info = teks(360, 32, 22, W.malap)
+      imej(0, 0, 480, 480, 'tasbih.png')
 
-      s.gayaKira = {
-        x: px(135), y: px(110), w: px(210), h: px(210), radius: px(105),
-        text_size: px(84), color: W.putih,
-        normal_color: W.hijauGelap, press_color: W.hijauTekan,
+      s.jumlah = teks(54, 32, 22, W.malap)
+      s.arab = imej(101, 90, 278, 80, SET[s.k.set].langkah[s.k.langkah].imej)
+      s.nombor = teks(166, 130, 116, W.putih)
+      s.nama = teks(300, 38, 26, W.hijau)
+
+      // Seluruh bahagian tengah boleh ditekan
+      hmUI.createWidget(hmUI.widget.BUTTON, {
+        x: px(90), y: px(76), w: px(300), h: px(270), text: '',
+        normal_src: 'tekan0.png', press_src: 'tekan1.png',
         click_func: () => this.kira(),
-      }
-      s.butang = hmUI.createWidget(hmUI.widget.BUTTON, { ...s.gayaKira, text: '0' })
+      })
+      ikon(36, 'reset', () => this.reset())
+      ikon(380, 'senarai', () => push({ url: 'page/pilih' }))
+      s.pil = hmUI.createWidget(hmUI.widget.BUTTON, {
+        ...PIL, radius: px(28), text_size: px(24), color: W.putih, text: '',
+        normal_color: W.kad, press_color: W.kadTekan,
+        click_func: () => (this.state.undur ? this.batalReset() : push({ url: 'page/solat' })),
+      })
 
-      s.gayaSemula = {
-        x: px(32), y: px(180), w: px(88), h: px(70), radius: px(35),
-        text_size: px(22), color: W.putih,
-        click_func: () => this.mintaSemula(),
-      }
-      s.semula = hmUI.createWidget(hmUI.widget.BUTTON, {
-        ...s.gayaSemula, text: 'Reset', normal_color: W.kelabu, press_color: W.kelabuTekan,
-      })
-      hmUI.createWidget(hmUI.widget.BUTTON, {
-        x: px(360), y: px(180), w: px(88), h: px(70), radius: px(35),
-        text_size: px(22), color: W.putih, text: 'Tukar',
-        normal_color: W.kelabu, press_color: W.kelabuTekan,
-        click_func: () => this.tetapkan(tukarSet(this.state.k)),
-      })
-      hmUI.createWidget(hmUI.widget.BUTTON, {
-        x: px(150), y: px(398), w: px(180), h: px(52), radius: px(26),
-        text_size: px(24), color: W.putih, text: 'Waktu solat',
-        normal_color: W.kelabu, press_color: W.kelabuTekan,
-        click_func: () => push({ url: 'page/solat' }),
+      // Butang fizikal atas: kira tanpa melihat skrin
+      onKey({
+        callback: (key, event) => {
+          if (key !== KEY_UP || event !== KEY_EVENT_CLICK) return false
+          this.kira()
+          return true
+        },
       })
 
       this.lukisZikir()
-      this.lukisSolat()
-      s.detik = setInterval(() => this.lukisSolat(), 5000)
+      this.lukisPil()
+      s.detik = setInterval(() => this.lukisPil(), 5000)
       this.segar()
     },
 
     onResume() {
-      if (!this.state.butang) return
-      this.state.baris = bacaBaris()
-      this.lukisSolat()
+      const s = this.state
+      if (!s.pil) return
+      s.k = bacaZikir()
+      s.baris = bacaBaris()
+      this.lukisZikir()
+      this.lukisPil()
     },
 
     // Muat turun waktu solat di belakang tabir. Tanpa telefon, data lama terus dipakai.
@@ -89,7 +99,7 @@ Page(
         (baru) => {
           if (!baru || this.state.tamat) return
           this.state.baris = bacaBaris()
-          this.lukisSolat()
+          this.lukisPil()
         },
         () => {},
       )
@@ -101,29 +111,31 @@ Page(
       g.stop()
       g.setMode(GETAR[getar])
       g.start()
+      tambahJumlah()
+      this.lupakanUndur()
       this.tetapkan(k)
     },
 
-    // Dua kali tekan untuk reset, supaya kiraan tidak hilang tanpa sengaja
-    mintaSemula() {
+    // Reset terus berlaku, dan pil bawah menawarkan "Batal reset" selama 5 saat
+    reset() {
       const s = this.state
-      if (s.pasti) {
-        this.batalSemula()
-        this.tetapkan(semula(s.k))
-        return
-      }
-      s.pasti = setTimeout(() => this.batalSemula(), 3000)
-      s.semula.setProperty(hmUI.prop.MORE, {
-        ...s.gayaSemula, text: 'Pasti?', normal_color: W.merah, press_color: W.merah,
-      })
+      if (!s.k.kira && !s.k.langkah) return
+      if (s.undur) clearTimeout(s.undur.masa)
+      s.undur = { k: s.k, masa: setTimeout(() => this.lupakanUndur(), 5000) }
+      this.tetapkan(pilihSet(s.k.set))
+      this.lukisPil()
     },
-    batalSemula() {
+    batalReset() {
+      const { k } = this.state.undur
+      this.lupakanUndur()
+      this.tetapkan(k)
+    },
+    lupakanUndur() {
       const s = this.state
-      clearTimeout(s.pasti)
-      s.pasti = null
-      s.semula.setProperty(hmUI.prop.MORE, {
-        ...s.gayaSemula, text: 'Reset', normal_color: W.kelabu, press_color: W.kelabuTekan,
-      })
+      if (!s.undur) return
+      clearTimeout(s.undur.masa)
+      s.undur = null
+      this.lukisPil()
     },
 
     tetapkan(k) {
@@ -134,36 +146,45 @@ Page(
 
     lukisZikir() {
       const s = this.state
-      const set = SET[s.k.set]
-      const l = set.langkah[s.k.langkah]
-      s.butang.setProperty(hmUI.prop.MORE, { ...s.gayaKira, text: String(s.k.kira) })
-      s.nama.setProperty(hmUI.prop.TEXT, l.teks)
-      s.info.setProperty(
-        hmUI.prop.TEXT,
-        s.k.selesai
-          ? 'Selesai. Tekan untuk ulang'
-          : !l.sasaran
-            ? 'Tanpa had'
-            : 'Sasaran ' + l.sasaran + (set.langkah.length > 1 ? '  (' + (s.k.langkah + 1) + '/' + set.langkah.length + ')' : ''),
-      )
-      const sudut = l.sasaran ? Math.round((360 * s.k.kira) / l.sasaran) : 0
-      s.cincin.setProperty(hmUI.prop.MORE, { ...CINCIN, start_angle: -90, end_angle: -90 + sudut, color: W.hijau })
+      const { langkah } = SET[s.k.set]
+      const l = langkah[s.k.langkah]
+      s.jumlah.setProperty(hmUI.prop.TEXT, 'Hari ini ' + bacaJumlah())
+      s.nombor.setProperty(hmUI.prop.TEXT, String(s.k.kira))
+      if (s.imej !== l.imej) {
+        s.imej = l.imej
+        s.arab.setProperty(hmUI.prop.SRC, l.imej)
+      }
+      s.nama.setProperty(hmUI.prop.MORE, {
+        color: l.warna,
+        text: s.k.selesai ? 'Selesai' : l.sasaran ? l.teks + '  /' + l.sasaran : l.teks,
+      })
+      s.cincin.setProperty(hmUI.prop.MORE, {
+        ...CINCIN, start_angle: -90, end_angle: -90 + sudut(s.k.kira, l.sasaran), color: l.warna,
+      })
     },
 
-    lukisSolat() {
+    // Waktu solat seterusnya. Bila tinggal sejam, tukar kepada kiraan detik.
+    lukisPil() {
       const s = this.state
       const kini = Math.floor(Date.now() / 1000)
       const n = seterusnya(s.baris, kini, 1)[0]
-      s.solat.setProperty(hmUI.prop.TEXT, n ? n.nama + ' ' + jam(n.masa) : 'Waktu solat')
-      s.baki.setProperty(hmUI.prop.TEXT, n ? baki(n.masa - kini) : bacaZon() ? 'Perlu kemas kini' : 'Pilih zon di bawah')
+      const text = s.undur
+        ? 'Batal reset'
+        : n
+          ? n.nama + '  ' + (n.masa - kini <= 3600 ? baki(n.masa - kini) : jam(n.masa))
+          : bacaZon()
+            ? 'Kemas kini waktu'
+            : 'Pilih zon solat'
+      s.pil.setProperty(hmUI.prop.MORE, { ...PIL, text, color: s.undur ? W.emas : W.putih })
     },
 
     onDestroy() {
       const s = this.state
       s.tamat = true
       clearInterval(s.detik)
-      if (s.pasti) clearTimeout(s.pasti)
+      if (s.undur) clearTimeout(s.undur.masa)
       if (s.getar) s.getar.stop()
+      offKey()
     },
   }),
 )
