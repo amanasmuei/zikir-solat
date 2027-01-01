@@ -73,6 +73,27 @@ Versi 1.4.1 lulus build Zeus CLI dan ujian simulasi. Ujian pada jam sebenar masi
 | Keperluan | Zepp OS dengan API_LEVEL 4.0 ke atas, skrin bulat |
 | Telefon | App Zepp, untuk memuat turun waktu solat |
 
+### Jam yang disokong
+
+- **Dibina:** `zeus build` berjaya untuk saiz skrinnya.
+- **Disimulasi:** setiap skrin disemak dalam simulator pada saiz itu.
+- **Diuji:** digunakan pada jam sebenar, termasuk penggera berbunyi.
+
+| Jam | Skrin | API | Status |
+| --- | --- | --- | --- |
+| Amazfit Active 3 Premium | 466 x 466 | 5.0 | Dibina |
+| Amazfit Active 2 (Round) | 466 x 466 | 4.2 | Dibina |
+| Amazfit Active Max | 480 x 480 | 5.0 | Dibina |
+| Amazfit Balance 2 | 480 x 480 | 5.0 | Dibina |
+| Amazfit Balance 3 | 480 x 480 | 5.0 | Dibina |
+| Amazfit Balance Ultra | 480 x 480 | 5.0 | Dibina |
+| Amazfit Cheetah 2 Pro | 466 x 466 | 5.0 | Dibina |
+| Amazfit Cheetah 2 Ultra | 480 x 480 | 5.0 | Dibina |
+| Amazfit T-Rex 3 | 480 x 480 | 5.0 | Dibina |
+| Amazfit T-Rex 3 Pro (44mm) | 466 x 466 | 5.0 | Dibina |
+| Amazfit T-Rex 3 Pro (48mm) | 480 x 480 | 5.0 | Dibina |
+| Amazfit T-Rex Ultra 2 | 480 x 480 | 5.0 | Dibina |
+
 ## Pemasangan
 
 Anda perlukan [Node.js](https://nodejs.org) LTS, akaun Zepp, dan jam yang sudah dipasangkan dengan app Zepp.

@@ -11,6 +11,7 @@
     "@zeppos/zml": "0.0.50"
   },
   "scripts": {
-    "postinstall": "node tools/tampal-zml.js"
+    "postinstall": "node tools/tampal-zml.js",
+    "test": "node --test tools/*.test.js"
   }
 }
