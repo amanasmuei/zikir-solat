@@ -2,6 +2,8 @@
 
 Simulator dipasang. Senarai modelnya dilihat pada 1 Januari 2027; belum ada skrin yang disemak. Bahagian tengah senarai (antara Bip 6 dan Balance) belum dilihat.
 
+Guna simulator 2.1.2. Versi 2.1.3 dan 2.1.4 ranap (segmentation fault) pada macOS 26.7.3.
+
 Skrin asal 466 diambil daripada versi 1.4.1.
 
 | Saiz | Imej simulator | API | Disemak |
