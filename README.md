@@ -6,8 +6,8 @@
 
 **Tasbih digital dan waktu solat Malaysia untuk jam Amazfit**
 
-![Zepp OS](https://img.shields.io/badge/Zepp%20OS-API%204.0%2B-0f3d2e)
-![Versi](https://img.shields.io/badge/versi-1.4.1-34d399)
+![Zepp OS](https://img.shields.io/badge/Zepp%20OS-API%203.6%2B-0f3d2e)
+![Versi](https://img.shields.io/badge/versi-1.5.0-34d399)
 ![Bahasa](https://img.shields.io/badge/bahasa-Melayu-fbbf24)
 
 <img src="docs/animasi.gif" width="300" alt="Animasi kiraan zikir dan waktu solat">
@@ -65,12 +65,12 @@
 
 Senarai perubahan setiap versi ada dalam [CHANGELOG.md](CHANGELOG.md).
 
-Versi 1.4.1 lulus build Zeus CLI dan ujian simulasi. Ujian pada jam sebenar masih belum dibuat.
+Versi 1.5.0 lulus build Zeus CLI. Ia belum disemak dalam simulator Zepp OS atau pada jam sebenar. Butang fizikal berbeza mengikut model, jadi kiraan dengan butang atas belum disahkan pada mana-mana model; tekan skrin untuk mengira.
 
 | Perkara | Butiran |
 | --- | --- |
 | Jam sasaran | Amazfit Active 3 Premium (bulat, 466 x 466) |
-| Keperluan | Zepp OS dengan API_LEVEL 4.0 ke atas, skrin bulat |
+| Keperluan | Zepp OS dengan API_LEVEL 3.6 ke atas, skrin bulat |
 | Telefon | App Zepp, untuk memuat turun waktu solat |
 
 ### Jam yang disokong
@@ -93,6 +93,12 @@ Versi 1.4.1 lulus build Zeus CLI dan ujian simulasi. Ujian pada jam sebenar masi
 | Amazfit T-Rex 3 Pro (44mm) | 466 x 466 | 5.0 | Dibina |
 | Amazfit T-Rex 3 Pro (48mm) | 480 x 480 | 5.0 | Dibina |
 | Amazfit T-Rex Ultra 2 | 480 x 480 | 5.0 | Dibina |
+| Amazfit Balance | 480 x 480 | 3.7 | Dibina |
+| Amazfit GTR 4 | 466 x 466 | 3.6 | Dibina |
+| Amazfit Cheetah Pro | 480 x 480 | 3.6 | Dibina |
+| Amazfit Cheetah (Round) | 454 x 454 | 3.6 | Dibina |
+| Amazfit T-Rex Ultra | 454 x 454 | 3.6 | Dibina |
+| Amazfit Falcon | 416 x 416 | 3.6 | Dibina |
 
 ## Pemasangan
 

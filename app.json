@@ -4,7 +4,7 @@
     "appId": 20001,
     "appName": "Zikir Solat",
     "appType": "app",
-    "version": { "code": 6, "name": "1.4.1" },
+    "version": { "code": 7, "name": "1.5.0" },
     "icon": "icon.png",
     "vender": "arienz",
     "description": "Zikir digital dan waktu solat Malaysia"
@@ -16,7 +16,7 @@
     "device:os.alarm"
   ],
   "runtime": {
-    "apiVersion": { "compatible": "4.0", "target": "4.0", "minVersion": "4.0" }
+    "apiVersion": { "compatible": "3.6", "target": "4.0", "minVersion": "3.6" }
   },
   "targets": {
     "common": {

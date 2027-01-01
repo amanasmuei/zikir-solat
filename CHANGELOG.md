@@ -2,6 +2,13 @@
 
 Perubahan penting dalam Zikir Solat. Versi terbaharu di atas.
 
+## 1.5.0
+
+### Baharu
+
+- Sokongan untuk jam bulat dengan API_LEVEL 3.6 ke atas, termasuk Balance, GTR 4, Cheetah, T-Rex Ultra dan Falcon.
+- Senarai jam yang disokong dalam README. Buat masa ini semuanya baru dibina, belum disemak pada skrin.
+
 ## 1.4.1
 
 ### Dibaiki
